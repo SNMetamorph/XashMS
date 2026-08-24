@@ -15,6 +15,7 @@ GNU General Public License for more details.
 
 #pragma once
 #include "build.h"
+#include "build_info_vcs.h"
 
 namespace BuildInfo
 {
@@ -110,6 +111,16 @@ namespace BuildInfo
 #error "Place your architecture name here! If this is a mistake, try to fix conditions above and report a bug"
 #endif
 		return "unknown";
+	}
+
+	// Returns semantic version from the most recent Git tag (e.g. "1.0.0").
+	constexpr const char *GetVersion()
+	{
+#ifdef BUILD_VERSION
+		return BUILD_VERSION;
+#else
+		return "0.0.0";
+#endif
 	}
 
 	// Returns a short hash of current commit in VCS as string
